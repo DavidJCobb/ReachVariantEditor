@@ -133,7 +133,7 @@ namespace content {
          }
       }
       //
-      qSort(articles.begin(), articles.end(), [](base* a, base* b) {
+      std::stable_sort(articles.begin(), articles.end(), [](base* a, base* b) {
          if (a->parent && b->parent && a->parent != b->parent) {
             return a->parent->name_is_less_than(*b->parent);
          }

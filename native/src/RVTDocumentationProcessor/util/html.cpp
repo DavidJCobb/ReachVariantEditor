@@ -118,7 +118,7 @@ namespace util {
             case 0x200A:
             case 0x200B:
             case 0x205F:
-               out += QString("&#x%1;").arg(c.unicode(), 0, 16);
+               out += QString("&#x%1;").arg((unsigned int)c.unicode(), 0, 16, '0');
                continue;
          }
          if (options.escape_quotes) {

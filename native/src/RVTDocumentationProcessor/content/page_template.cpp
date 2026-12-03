@@ -131,7 +131,7 @@ namespace content {
       for (auto& token : list) {
          if (token.at < 0)
             continue;
-         out += QStringRef(&this->html, from, token.at - from);
+         out += QStringView(this->html).slice(from, token.at - from);
          from = token.at + token.length;
          //
          switch (token.type) {
@@ -172,7 +172,7 @@ namespace content {
       }
       auto size = this->html.size();
       if (from < size)
-         out += QStringRef(&this->html, from, size - from);
+         out += QStringView(this->html).slice(from, size - from);
       //
       return out;
    }

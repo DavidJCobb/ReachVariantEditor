@@ -1431,6 +1431,7 @@
     <Xml Include="docs\working - help docs\script\api\player\actions\try_get_vehicle.xml" />
     <Xml Include="docs\working - help docs\script\api\player\actions\try_get_armor_ability.xml" />
     <Xml Include="docs\working - help docs\cli.xml" />
+    <Xml Include="docs\working - help docs\script\api\ns_game\grace_period_time.xml" />
   </ItemGroup>
   <ItemGroup>
     <Natvis Include="helpers\bitnumber.natvis" />

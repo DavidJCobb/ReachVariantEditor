@@ -31,6 +31,6 @@ void FilePicker::setValue(const QString& v) noexcept {
 
 void FilePicker::makeOpenFolderDialog() {
    auto* d = this->subwidgets.dialog;
-   d->setFileMode(QFileDialog::FileMode::DirectoryOnly);
+   d->setFileMode(QFileDialog::FileMode::Directory);
    d->setAcceptMode(QFileDialog::AcceptMode::AcceptOpen);
 }

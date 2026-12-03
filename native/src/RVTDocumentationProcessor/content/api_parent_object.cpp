@@ -177,7 +177,7 @@ namespace content {
       member.parent = this;
    }
    void api_parent_object::sort_members() {
-      qSort(this->children.begin(), this->children.end(), [](base* a, base* b) {
+      std::stable_sort(this->children.begin(), this->children.end(), [](base* a, base* b) {
          auto c = a->name.compare(b->name);
          if (c == 0)
             c = a->name2.compare(b->name2);

@@ -302,7 +302,7 @@ int main(int argc, char *argv[]) {
          QString category_list;
          {
             auto cats = registry.categories;
-            qSort(cats.begin(), cats.end(), [](content::category* a, content::category* b) {
+            std::stable_sort(cats.begin(), cats.end(), [](content::category* a, content::category* b) {
                return a->id < b->id;
             });
             for (auto* c : cats) {

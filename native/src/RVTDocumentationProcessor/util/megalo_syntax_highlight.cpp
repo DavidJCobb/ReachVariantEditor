@@ -93,7 +93,7 @@ namespace {
       return !c.isSpace() && !_is_operator_char(c) && !_is_quote_char(c) && !_is_syntax_char(c);
    }
 
-   QVector<QString> _extract_next_few_words(QStringRef source, int max_word_count = 6) {
+   QVector<QString> _extract_next_few_words(QStringView source, int max_word_count = 6) {
       QVector<QString> words;
       //
       auto size = source.size();
@@ -217,7 +217,7 @@ namespace util {
             bool can_start = d.isNull() || d.isSpace();
             //
             if (can_start && _is_word_char(c)) {
-               auto subject = QStringRef(&script).mid(i);
+               auto subject = QStringView(script).mid(i);
                auto words   = _extract_next_few_words(subject);
                //
                for (auto& k : keywords) {

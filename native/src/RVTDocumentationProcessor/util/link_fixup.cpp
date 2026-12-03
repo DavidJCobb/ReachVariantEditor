@@ -4,7 +4,9 @@ namespace {
    bool _is_relative_path(const QString& path) {
       if (path[0] == '/' || path[0] == '\\')
          return false;
-      if (QStringRef(&path, 0, 7).compare(QString("script/")) == 0) // hack to avoid having to edit 90% of the documentation files again
+      if (path.size() < 7)
+         return false;
+      if (QStringView(path).slice(0, 7).compare(QString("script/")) == 0) // hack to avoid having to edit 90% of the documentation files again
          return false;
       return true;
    }
