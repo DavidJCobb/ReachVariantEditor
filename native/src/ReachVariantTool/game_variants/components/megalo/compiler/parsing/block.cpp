@@ -443,7 +443,7 @@ namespace Megalo::Script {
          // to clone the condition opcodes.
          //
 
-         auto& count = body->raw.conditionCount; // multiple Blocks can share one Trigger, so let's co-opt this field to keep track of the or-group. it'll be reset when we save the variant anyway
+         uint16_t count = 0;
          for (auto item : this->conditions_alt) {
             auto cnd = dynamic_cast<Condition*>(item->opcode);
             if (cnd) {
@@ -535,7 +535,6 @@ namespace Megalo::Script {
                         QString("User-defined function \"%1\" is only called from one place. When decompiling this gametype, it will not appear as a function; a function that is called from only one place is indistinguishable from a nested block.")
                            .arg(block->name)
                      );
-
                   }
                }
                //
