@@ -78,7 +78,7 @@ namespace rvt::subsystems::crash_dumper {
          NULL,                // process security attributes
          NULL,                // primary thread security attributes
          TRUE,                // inherit handles
-         0,                   // creation flags
+         DETACHED_PROCESS,    // creation flags (don't inherit our CLI console)
          NULL,                // environment variables to use (NULL = same as parent)
          NULL,                // current working directory (NULL = same as parent)
          &startup_info,       // STARTUPINFO pointer
