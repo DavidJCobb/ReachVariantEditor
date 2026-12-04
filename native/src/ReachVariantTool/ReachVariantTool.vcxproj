@@ -126,6 +126,10 @@
     <ClCompile Include="game_variants\components\megalo\compiler\namespaces.cpp" />
     <ClCompile Include="game_variants\components\megalo\compiler\parsing\alias.cpp" />
     <ClCompile Include="game_variants\components\megalo\compiler\parsing\base.cpp" />
+    <ClCompile Include="game_variants\components\megalo\compiler\parsing\block.cpp" />
+    <ClCompile Include="game_variants\components\megalo\compiler\parsing\comparison.cpp" />
+    <ClCompile Include="game_variants\components\megalo\compiler\parsing\statement.cpp" />
+    <ClCompile Include="game_variants\components\megalo\compiler\parsing\user_defined_enum.cpp" />
     <ClCompile Include="game_variants\components\megalo\compiler\parsing\variable_reference.cpp" />
     <ClCompile Include="game_variants\components\megalo\compiler\types.cpp" />
     <ClCompile Include="game_variants\components\megalo\conditions.cpp" />
@@ -340,13 +344,21 @@
     <ClInclude Include="game_variants\components\firefight_round.h" />
     <ClInclude Include="game_variants\components\firefight_wave_traits.h" />
     <ClInclude Include="game_variants\components\megalo\code_block.h" />
+    <ClInclude Include="game_variants\components\megalo\compiler\block_event.h" />
     <ClInclude Include="game_variants\components\megalo\compiler\compiler.h" />
     <ClInclude Include="game_variants\components\megalo\compiler\enums.h" />
     <ClInclude Include="game_variants\components\megalo\compiler\namespaces.h" />
     <ClInclude Include="game_variants\components\megalo\compiler\parsing\alias.h" />
     <ClInclude Include="game_variants\components\megalo\compiler\parsing\base.h" />
+    <ClInclude Include="game_variants\components\megalo\compiler\parsing\block.h" />
+    <ClInclude Include="game_variants\components\megalo\compiler\parsing\comparison.h" />
+    <ClInclude Include="game_variants\components\megalo\compiler\parsing\statement.h" />
+    <ClInclude Include="game_variants\components\megalo\compiler\parsing\user_defined_enum.h" />
+    <ClInclude Include="game_variants\components\megalo\compiler\parsing\user_defined_function.h" />
     <ClInclude Include="game_variants\components\megalo\compiler\parsing\variable_reference.h" />
     <ClInclude Include="game_variants\components\megalo\compiler\types.h" />
+    <ClInclude Include="game_variants\components\megalo\compiler\utils\block_event_to_trigger_entry.h" />
+    <ClInclude Include="game_variants\components\megalo\compiler\utils\get_comparison_opcode.h" />
     <ClInclude Include="game_variants\components\megalo\compiler\variable_usage_set.h" />
     <ClInclude Include="game_variants\components\megalo\decompiler\decompiler.h" />
     <ClInclude Include="game_variants\components\megalo\helpers\format_strings.h" />
@@ -632,6 +644,10 @@
       </SubType>
     </None>
     <None Include="docs\option toggle indices.md" />
+    <None Include="docs\plans - inline functions in Megalo.md">
+      <SubType>
+      </SubType>
+    </None>
     <None Include="docs\working - help docs\script\api\object\actions\face_toward\calculator.js" />
     <None Include="game_variants\components\megalo\compiler\parsing\variable_reference_rewrite_2.cpp.bak" />
     <None Include="game_variants\components\megalo\compiler\parsing\variable_reference_rewrite_2.h.bak" />

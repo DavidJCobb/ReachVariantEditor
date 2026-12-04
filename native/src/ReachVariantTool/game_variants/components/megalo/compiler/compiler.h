@@ -10,6 +10,11 @@
 #include "../variable_declarations.h"
 #include "parsing/base.h"
 #include "parsing/alias.h"
+#include "parsing/block.h"
+#include "parsing/comparison.h"
+#include "parsing/statement.h"
+#include "parsing/user_defined_enum.h"
+#include "parsing/user_defined_function.h"
 #include "parsing/variable_reference.h"
 #include "../../../types/multiplayer.h"
 #include "variable_usage_set.h"
@@ -21,165 +26,6 @@ namespace Megalo {
    namespace Script {
       class Enum;
       class Namespace;
-      //
-      class Comparison;
-      class Block : public ParsedItem {
-         public:
-            enum class Type : uint8_t {
-               basic, // do
-               root,
-               if_block,
-               altif_block, // like elseif, but not mutually exclusive with its previous-sibling branch
-               alt_block,   // like else,   but not mutually exclusive with its previous-sibling branch
-               for_each_object,
-               for_each_object_with_label,
-               for_each_player,
-               for_each_player_randomly,
-               for_each_team,
-               function
-            };
-            enum class Event : uint8_t {
-               none,
-               init,
-               local_init,
-               host_migration,
-               double_host_migration,
-               object_death,
-               local,
-               pregame,
-               __error, // used when an event name is already taken, so we can catch when a duplicate "on" declaration hits EOF without a block after it. e.g. "on foo: do end   on foo:"
-            };
-            //
-         public:
-            OpcodeArgValueMegaloScope* inlined_trigger = nullptr;
-            Trigger* trigger = nullptr;
-            Trigger* tr_wrap = nullptr; // wrapper trigger; use to fix (on event: for ... do end) so that it compiles properly (since the game doesn't allow event types on loop triggers)
-            QString  name; // only for functions
-            bool     has_inline_specifier = false;
-            QString  label_name;
-            int32_t  label_index  = -1;
-            size_t   caller_count = 0; // for functions
-            Type     type  = Type::basic;
-            Event    event = Event::none;
-            std::vector<ParsedItem*> items; // contents are owned by this Block and deleted in the destructor
-            std::vector<Comparison*> conditions_alt; // only for alt(if) blocks // contents are owned by this Block and deleted in the destructor
-            std::vector<Comparison*> conditions; // only for if blocks // contents are owned by this Block and deleted in the destructor
-
-            Block* get_nearest_function() {
-               if (this->type == Type::function)
-                  return this;
-               auto* bp = dynamic_cast<Block*>(this->parent);
-               if (!bp)
-                  return nullptr;
-               return bp->get_nearest_function();
-            }
-            
-            ~Block();
-            void insert_condition(Comparison*);
-            void insert_item(ParsedItem*);
-            ParsedItem* item(int32_t); // negative indices wrap around, i.e. -1 is the last element
-            void remove_item(ParsedItem*);
-            int32_t index_of_item(const ParsedItem*) const noexcept;
-            //
-            void get_ifs_for_alt(std::vector<Block*>& out) const;
-            void make_alt_of(const Block& other);
-            //
-            void clear(bool deleting = false);
-            void compile(Compiler&);
-            //
-            void for_each_function(std::function<void(Block*)>);
-            //
-            constexpr bool is_event_trigger() const noexcept { return this->event != Event::none; }
-            constexpr bool is_inline_trigger() const noexcept {
-               if (!this->has_inline_specifier)
-                  return false;
-               if (this->event != Event::none)
-                  return false;
-               if (this->parent == nullptr) {
-                  //
-                  // Top-level triggers cannot be inlined. An inlined trigger is an action; 
-                  // actions must exist somewhere inside of a non-inlined trigger (including 
-                  // inside of an inlined descendant trigger).
-                  //
-                  return false;
-               }
-               switch (this->type) {
-                  case Type::basic:
-                  case Type::if_block:
-                     return true;
-                  case Type::altif_block:
-                  case Type::alt_block:
-                     /*//
-                     {
-                        std::vector<Block*> ifs;
-                        this->get_ifs_for_alt(ifs);
-                        if (ifs.empty())
-                           break;
-                        auto* base = ifs.back();
-                        assert(base != nullptr);
-                        assert(base->type == Type::if_block);
-                        if (base->is_inline_trigger())
-                           return true;
-                     }
-                     return false;
-                     //*/
-                     return true;
-               }
-               return false;
-            }
-            
-         protected:
-            void _get_effective_items(std::vector<ParsedItem*>& out, bool include_functions = true); // returns the list of items with only Statements and Blocks, i.e. only things that generate compiled output
-            bool _is_if_block() const noexcept;
-            void _make_trigger(Compiler&);
-            void _setup_trigger_forge_label(Compiler&);
-      };
-      class Statement : public ParsedItem {
-         public:
-            Opcode* opcode = nullptr; // a fully-compiled opcode; can be any condition or action, including "run nested trigger" for calls to user-defined functions // owned by this Statement and deleted in the destructor
-            VariableReference* lhs = nullptr; // owned by this Statement and deleted in the destructor
-            VariableReference* rhs = nullptr; // owned by this Statement and deleted in the destructor
-            //
-            ~Statement();
-      };
-      class Comparison : public Statement {
-         public:
-            bool next_is_or = false;
-            //
-            Comparison* clone() const noexcept; // doesn't clone (lhs) or (rhs)
-            void negate() noexcept;
-      };
-      class UserDefinedEnum {
-         public:
-            Enum*  definition = nullptr; // owned by this object
-            Block* parent     = nullptr; // used so we can tell when the enum goes out of scope
-            //
-            UserDefinedEnum(Enum* d, Block* p) : definition(d), parent(p) {}
-            ~UserDefinedEnum();
-            //
-            UserDefinedEnum(UserDefinedEnum&&);
-            UserDefinedEnum& operator=(const UserDefinedEnum&) noexcept;
-            UserDefinedEnum& operator=(UserDefinedEnum&&) noexcept;
-      };
-      class UserDefinedFunction {
-         //
-         // This struct maps the name of a user-defined function to its index in the trigger list, and to its block. 
-         // It is used to keep track of which user-defined functions are currently in-scope; the trigger index is 
-         // used to compile calls to these functions, while the Block pointer is used so that we can detect when 
-         // the function's containing block (i.e. this->block->parent) is closed (such that we can know when the 
-         // function goes out of scope).
-         //
-         public:
-            QString name;
-            int32_t trigger_index = -1;
-            Block*  content = nullptr;
-            Block*  parent  = nullptr; // used so we can tell when the function goes out of scope
-
-            std::vector<const Alias*> descendant_aliases; // used for allocation
-            
-            UserDefinedFunction() {}
-            UserDefinedFunction(const QString& n, int32_t ti, Block& b) : name(n), trigger_index(ti), content(&b), parent(dynamic_cast<Block*>(b.parent)) {}
-      };
    }
    //
    class Compiler : public cobb::string_scanner {
