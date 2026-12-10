@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AutoVisualizer xmlns="http://schemas.microsoft.com/vstudio/debugger/natvis/2010">
+   <Type Name="Megalo::Variable">
+      <Intrinsic Name="_scope_base_has_list" Expression="!!scope &amp;&amp; !!scope-&gt;base &amp;&amp; !scope-&gt;base-&gt;list.values._Mypair._Myval2._Myfirst" />
+      <Intrinsic Name="_scope_base_list_item" Expression="scope-&gt;base-&gt;list.values._Mypair._Myval2._Myfirst[which]" />
+   </Type>
+   <Type Name="Megalo::OpcodeArgValuePlayer">
+      <DisplayString Condition="scope == type.scopes[0]">{_scope_base_list_item()-&gt;name.c_str(),nasb}</DisplayString>
+      <DisplayString Condition="_scope_base_has_list()">{_scope_base_list_item()-&gt;name.c_str(),nasb}.player[{index,d}]</DisplayString>
+   </Type>
+   <Type Name="Megalo::OpcodeArgValueScalar">
+      <Intrinsic Name="_is_integer_constant" Expression="!!scope &amp;&amp; (scope == type.scopes[0])" />
+      <Intrinsic Name="_is_member"           Expression="!!scope &amp;&amp; (scope == type.scopes[1])" />
+      <Intrinsic Name="_is_script_option"    Expression="!!scope &amp;&amp; (scope == type.scopes[5])" />
+      
+      <Intrinsic Name="_member_scope_info" Expression="type.scopes[1]-&gt;base" />
+      
+      <!--
+         HACK: if a class member has the same name as a nested type, C++ gives the member priority 
+         but Natvis gives the type priority, so the member becomes impossible to refer to within a 
+         Natvis file.
+      -->
+      <Intrinsic Name="_scope_index_type" Expression="((uint32_t*)scope)[1]" />
+
+      <DisplayString Condition="_is_integer_constant()">{index,d}</DisplayString>
+      <DisplayString Condition="_is_member()">{_scope_base_list_item()-&gt;name.c_str(),nasb}.timer[{index,d}]</DisplayString>
+      <DisplayString Condition="_is_script_option()">script_option[{index,d}]</DisplayString>
+      <DisplayString Condition="!!scope &amp;&amp; scope-&gt;base == 0 &amp;&amp; _scope_index_type() == 0">{scope-&gt;format,nasb}</DisplayString>
+      <Expand>
+         <Item Name="[script option definition]" Condition="_is_script_option()">object</Item>
+      </Expand>
+   </Type>
+   <Type Name="Megalo::OpcodeArgValueTimer">
+      <Intrinsic Name="_is_member" Expression="!!scope &amp;&amp; (scope == type.scopes[1])" />
+
+      <DisplayString Condition="scope == type.scopes[0]">global.timer[{index,d}]</DisplayString>
+      <DisplayString Condition="_scope_base_has_list()">{_scope_base_list_item()-&gt;name.c_str(),nasb}.timer[{index,d}]</DisplayString>
+   </Type>
+</AutoVisualizer>

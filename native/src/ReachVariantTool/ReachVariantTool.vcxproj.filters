@@ -1474,5 +1474,8 @@
     <Natvis Include="helpers\bitnumber.natvis" />
     <Natvis Include="game_variants\components\teams.natvis" />
     <Natvis Include="game_variants\components\custom_game_options.natvis" />
+    <Natvis Include="game_variants\components\megalo\opcode_arg_types\all_enums.natvis" />
+    <Natvis Include="game_variants\components\megalo\opcode_arg_types\variables\base.natvis" />
+    <Natvis Include="game_variants\components\megalo\opcode_arg_types\variables\any_variable.natvis" />
   </ItemGroup>
 </Project>

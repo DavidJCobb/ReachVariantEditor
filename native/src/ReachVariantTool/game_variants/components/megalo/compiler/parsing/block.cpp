@@ -443,7 +443,18 @@ namespace Megalo::Script {
          // to clone the condition opcodes.
          //
 
-         uint16_t count = 0;
+         //
+         // Re: `count`:
+         // 
+         // Multiple Blocks can share one Trigger, and the or-groups need to be unique across 
+         // the entire Trigger. Therefore, to properly track the current or-group, we need to 
+         // stash it somewhere on the Trigger.
+         // 
+         // We'll co-opt the `conditionCount` field, since that'll be overwritten later when 
+         // the file is saved.
+         //
+         auto& count = body->raw.conditionCount;
+
          for (auto item : this->conditions_alt) {
             auto cnd = dynamic_cast<Condition*>(item->opcode);
             if (cnd) {

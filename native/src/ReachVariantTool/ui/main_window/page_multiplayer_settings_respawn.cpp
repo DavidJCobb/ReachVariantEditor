@@ -58,8 +58,10 @@ void PageMPSettingsRespawn::updateControlStates() {
    this->ui.fieldRespawnGrowth->setVisible(visible);
    this->ui.labelLoadoutCamTime->setVisible(visible);
    this->ui.fieldLoadoutCamTime->setVisible(visible);
-   //
-   this->ui.fieldRespawnTime->setMinimum(firefight ? 3 : 0); // tests show that Firefight enforces a minimum respawn time of 3 seconds
+   
+   // tests show that Firefight enforces a minimum respawn time of 3 seconds
+   // UPDATE 12/9/2026: disabled for clarity; some users thought this was an RVT UI bug
+   //this->ui.fieldRespawnTime->setMinimum(firefight ? 3 : 0);
 }
 void PageMPSettingsRespawn::updateFromData(ReachCGRespawnOptions* data) {
    if (!data)
